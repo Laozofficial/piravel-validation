@@ -1,19 +1,19 @@
-"""piravel-validation: Laravel's validator, in Python.
+"""venom-validator: Laravel's validator, in Python.
 
-    from piravel_validation import Validator, Rule, Password, ValidationException
+    from venom_validator import Validator, Rule, Password, ValidationException
 
     Validator(data, {'email': 'required|email|unique:users', 'age': 'nullable|integer|between:18,120'}).validate()
 """
 
-from piravel_validation.bag import MessageBag
-from piravel_validation.database import DatabasePresenceVerifier, MemoryPresenceVerifier
-from piravel_validation.exceptions import UnauthorizedException, ValidationException
-from piravel_validation.files import UploadedFile, imageDimensions, sniffMime
-from piravel_validation.rule import (
+from venom_validator.bag import MessageBag
+from venom_validator.database import DatabasePresenceVerifier, MemoryPresenceVerifier
+from venom_validator.exceptions import UnauthorizedException, ValidationException
+from venom_validator.files import UploadedFile, imageDimensions, sniffMime
+from venom_validator.rule import (
     Dimensions, EnumRule, Exists, File, ImplicitRule, In, NotIn, Password, Rule, Unique, ValidationRule, When,
 )
-from piravel_validation.rules import IMPLICIT, MISSING, RULES, isEmptyValue, parseDate
-from piravel_validation.validator import (
+from venom_validator.rules import IMPLICIT, MISSING, RULES, isEmptyValue, parseDate
+from venom_validator.validator import (
     Fluent, ParsedRule, ValidatedInput, Validator, dataForget, dataGet, dataSet, matchingKeys, validate,
 )
 

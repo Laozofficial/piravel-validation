@@ -1,5 +1,5 @@
 """How exists and unique ask the database. Any connection with Laravel's `table()` builder works;
-Piravel passes SnakeORM's DB.connection at boot."""
+Venom passes VenomORM's DB.connection at boot."""
 
 from __future__ import annotations
 

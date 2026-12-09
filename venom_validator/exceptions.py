@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from piravel_validation.bag import MessageBag
+from venom_validator.bag import MessageBag
 
 
 class ValidationException(Exception):
@@ -21,7 +21,7 @@ class ValidationException(Exception):
 
     @classmethod
     def withMessages(cls, messages: dict[str, list[str] | str]) -> "ValidationException":
-        from piravel_validation.validator import Validator
+        from venom_validator.validator import Validator
 
         validator = Validator({}, {})
         for key, value in messages.items():

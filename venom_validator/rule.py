@@ -202,7 +202,7 @@ class EnumRule(ValidationRule):
         return "enum", [this.enumClass]
 
     def validate(this, attribute: str, value: Any, fail: Callable[[str], Any]) -> None:
-        from piravel_validation.rules import validateEnum
+        from venom_validator.rules import validateEnum
 
         if not validateEnum(None, attribute, value, [this.enumClass]):
             fail(_message("enum"))
@@ -411,7 +411,7 @@ class Password(ValidationRule):
         return this
 
     def validate(this, attribute: str, value: Any, fail: Callable[[str], Any]) -> None:
-        from piravel_validation.messages import MESSAGES
+        from venom_validator.messages import MESSAGES
 
         passwordMessages = MESSAGES["password"]
         if not isinstance(value, str):
@@ -450,7 +450,7 @@ def haveIBeenPwned(value: str, threshold: int = 0) -> bool:
     digest = hashlib.sha1(value.encode("utf-8")).hexdigest().upper()
     prefix, suffix = digest[:5], digest[5:]
     request = urllib.request.Request(f"https://api.pwnedpasswords.com/range/{prefix}",
-                                     headers={"User-Agent": "piravel-validation", "Add-Padding": "true"})
+                                     headers={"User-Agent": "venom-validator", "Add-Padding": "true"})
     try:
         with urllib.request.urlopen(request, timeout=5) as response:
             body = response.read().decode("utf-8", "ignore")
@@ -556,7 +556,7 @@ def _accepts(function: Callable, count: int) -> bool:
 
 
 def _message(rule: str) -> str:
-    from piravel_validation.messages import MESSAGES
+    from venom_validator.messages import MESSAGES
 
     message = MESSAGES.get(rule, "The :attribute field is invalid.")
     return message if isinstance(message, str) else message["string"]
