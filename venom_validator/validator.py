@@ -21,11 +21,11 @@ import inspect
 import re
 from typing import Any, Callable, Iterable
 
-from piravel_validation.bag import MessageBag
-from piravel_validation.exceptions import ValidationException
-from piravel_validation.messages import FALLBACK, MESSAGES
-from piravel_validation.rule import CompiledRule, ValidationRule, When
-from piravel_validation.rules import (
+from venom_validator.bag import MessageBag
+from venom_validator.exceptions import ValidationException
+from venom_validator.messages import FALLBACK, MESSAGES
+from venom_validator.rule import CompiledRule, ValidationRule, When
+from venom_validator.rules import (
     DEPENDENT, EXCLUDING, IMPLICIT, MISSING, RULES, SIZE_RULES, _phpToPython, getSize, isEmptyValue, shouldExclude,
     sizeKind,
 )
@@ -258,14 +258,14 @@ class Validator:
     @classmethod
     def useConnection(cls, connectionResolver: Callable[[str | None], Any]) -> None:
         """Give exists/unique a database: a callable that returns a connection with `.table(name)`."""
-        from piravel_validation.database import DatabasePresenceVerifier
+        from venom_validator.database import DatabasePresenceVerifier
 
         cls.presenceVerifier = DatabasePresenceVerifier(connectionResolver)
 
     def getPresenceVerifier(this) -> Any:
         if Validator.presenceVerifier is None:
             raise RuntimeError("The exists and unique rules need a database. Call Validator.useConnection(DB.connection) "
-                               "or Validator.usePresenceVerifier(...) first; Piravel does this at boot.")
+                               "or Validator.usePresenceVerifier(...) first; Venom does this at boot.")
         return Validator.presenceVerifier
 
     # Values ------------------------------------------------------------------------------------------

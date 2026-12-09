@@ -2,7 +2,7 @@
 
 import pytest
 
-from piravel_validation import (
+from venom_validator import (
     ImplicitRule, MessageBag, Password, Rule, ValidatedInput, ValidationException, ValidationRule, Validator, validate,
 )
 

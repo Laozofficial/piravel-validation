@@ -1,6 +1,6 @@
 import pytest
 
-from piravel_validation import MemoryPresenceVerifier, Validator
+from venom_validator import MemoryPresenceVerifier, Validator
 
 USERS = [
     {"id": 1, "email": "ada@example.com", "role": "admin", "deleted_at": None},

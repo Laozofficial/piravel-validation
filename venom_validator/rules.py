@@ -18,7 +18,7 @@ from enum import Enum
 from typing import Any, Callable
 from urllib.parse import urlsplit
 
-from piravel_validation.files import EXTENSION_MIMES, IMAGE_MIMES, fileSizeKilobytes, imageDimensions, isUploadedFile
+from venom_validator.files import EXTENSION_MIMES, IMAGE_MIMES, fileSizeKilobytes, imageDimensions, isUploadedFile
 
 MISSING = object()
 

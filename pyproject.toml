@@ -3,14 +3,14 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "piravel-validation"
-version = "0.0.1"
+name = "venom-validator"
+version = "0.0.2"
 description = "Laravel's validator in Python: 100+ rules, nested and wildcard fields, custom rules, form requests, database rules, file rules, Password and Rule builders."
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.11"
-authors = [{ name = "Piravel Contributors" }]
-keywords = ["validation", "validator", "rules", "form request", "laravel", "piravel"]
+authors = [{ name = "Venom Contributors" }]
+keywords = ["validation", "validator", "rules", "form request", "laravel", "venom"]
 classifiers = [
   "Development Status :: 2 - Pre-Alpha",
   "Intended Audience :: Developers",
@@ -27,11 +27,11 @@ dependencies = []
 dev = ["pytest>=8", "ruff>=0.6"]
 
 [project.urls]
-Homepage = "https://github.com/Laozofficial/piravel-validation"
-Framework = "https://github.com/Laozofficial/piravel"
+Homepage = "https://github.com/Laozofficial/venom-validator"
+Framework = "https://github.com/Laozofficial/venom"
 
 [tool.hatch.build.targets.wheel]
-packages = ["piravel_validation"]
+packages = ["venom_validator"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

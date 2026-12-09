@@ -1,10 +1,10 @@
-# piravel-validation
+# venom-validator
 
 Laravel's validator, with Laravel's names, in Python. The validation layer of
-[Piravel](https://github.com/Laozofficial/piravel), usable on its own: it has no dependencies.
+[Venom](https://github.com/Laozofficial/venom), usable on its own: it has no dependencies.
 
 ```python
-from piravel_validation import Validator, Rule, Password
+from venom_validator import Validator, Rule, Password
 
 validator = Validator(request.all(), {
     'title': 'required|string|max:255',
@@ -23,7 +23,7 @@ if validator.fails():
 post = Post.create(validator.validated())   # only the fields that had rules
 ```
 
-One line, raising `ValidationException` when anything fails (Piravel turns that into
+One line, raising `ValidationException` when anything fails (Venom turns that into
 422 JSON or a redirect back with the errors and the old input):
 
 ```python
@@ -63,7 +63,7 @@ family (`required_if`, `required_unless`, `required_with`, `required_without_all
 
 ## Rules that need a database
 
-`exists` and `unique` ask a presence verifier. Piravel wires SnakeORM in at boot; on its
+`exists` and `unique` ask a presence verifier. Venom wires VenomORM in at boot; on its
 own, give it any connection with Laravel's `table()` builder, or an in-memory one for tests:
 
 ```python
@@ -74,7 +74,7 @@ Validator.usePresenceVerifier(MemoryPresenceVerifier({'users': [{'id': 1, 'email
 ## Custom rules
 
 ```python
-from piravel_validation import ValidationRule, ImplicitRule
+from venom_validator import ValidationRule, ImplicitRule
 
 class Uppercase(ValidationRule):
     def validate(this, attribute, value, fail):
@@ -100,10 +100,10 @@ Image dimensions are read from PNG, GIF, JPEG, BMP, WebP and SVG headers without
 ## Install
 
 ```
-pip install piravel-validation
+pip install venom-validator
 ```
 
-Until the first PyPI release: `pip install "git+https://github.com/Laozofficial/piravel-validation"`.
+Until the first PyPI release: `pip install "git+https://github.com/Laozofficial/venom-validator"`.
 
 ## License
 
