@@ -591,7 +591,7 @@ REPLACERS: dict[str, Callable] = {
                                          "required_without_all", "present_with", "present_with_all", "missing_with",
                                          "missing_with_all", "prohibits", "starts_with", "ends_with",
                                          "doesnt_start_with", "doesnt_end_with", "mimes", "mimetypes", "extensions",
-                                         "required_array_keys", "contains")},
+                                         "required_array_keys", "contains", "doesnt_contain")},
     **{rule: _replaceComparison for rule in ("gt", "gte", "lt", "lte")},
     **{rule: _replaceDate for rule in ("after", "after_or_equal", "before", "before_or_equal", "date_equals")},
     "date_format": _replaceFormat,

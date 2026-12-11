@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "venom-validator"
-version = "0.0.2"
+version = "0.0.3"
 description = "Laravel's validator in Python: 100+ rules, nested and wildcard fields, custom rules, form requests, database rules, file rules, Password and Rule builders."
 readme = "README.md"
 license = { file = "LICENSE" }

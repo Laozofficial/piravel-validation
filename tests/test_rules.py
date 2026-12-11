@@ -254,3 +254,13 @@ def test_exists_and_unique_through_a_presence_verifier(memoryVerifier):
 def test_database_rules_need_a_verifier(noVerifier):
     with pytest.raises(RuntimeError, match="useConnection"):
         Validator({"email": "x@y.z"}, {"email": "exists:users"}).passes()
+
+
+def test_doesnt_contain():
+    assert passes({"tags": ["news", "tech"]}, {"tags": "doesnt_contain:spam,ads"})
+    assert fails({"tags": ["news", "ads"]}, {"tags": "doesnt_contain:spam,ads"})
+    assert passes({"ids": [1, 2]}, {"ids": "doesnt_contain:3"}) and fails({"ids": [1, 3]}, {"ids": "doesnt_contain:3"})
+    assert fails({"tags": "spam"}, {"tags": "doesnt_contain:ads"})
+    validator = Validator({"tags": ["ads"]}, {"tags": "doesnt_contain:spam,ads"})
+    assert validator.fails()
+    assert validator.errors().first("tags") == "The tags field must not contain any of the following: spam, ads."

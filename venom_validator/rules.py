@@ -870,6 +870,13 @@ def validateContains(v, attribute, value, parameters):
     return all(any(_looseEquals(item, needle) for item in value) for needle in parameters)
 
 
+def validateDoesntContain(v, attribute, value, parameters):
+    """The array holds none of the given values: 'tags' => 'doesnt_contain:spam,ads'."""
+    if not isinstance(value, (list, tuple, set)):
+        return False
+    return not any(_looseEquals(item, needle) for item in value for needle in parameters)
+
+
 def validateDistinct(v, attribute, value, parameters):
     siblings = v.siblingValues(attribute)
     strict = "strict" in parameters
@@ -1055,7 +1062,7 @@ RULES: dict[str, Callable] = {
     "alpha_dash": validateAlphaDash, "alpha_num": validateAlphaNum, "array": validateArray, "ascii": validateAscii,
     "bail": validateBail, "before": validateBefore, "before_or_equal": validateBeforeOrEqual,
     "between": validateBetween, "boolean": validateBoolean, "confirmed": validateConfirmed,
-    "contains": validateContains, "date": validateDate, "date_equals": validateDateEquals,
+    "contains": validateContains, "doesnt_contain": validateDoesntContain, "date": validateDate, "date_equals": validateDateEquals,
     "date_format": validateDateFormat, "decimal": validateDecimal, "declined": validateDeclined,
     "declined_if": validateDeclinedIf, "different": validateDifferent, "digits": validateDigits,
     "digits_between": validateDigitsBetween, "dimensions": validateDimensions, "distinct": validateDistinct,

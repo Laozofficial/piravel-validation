@@ -11,6 +11,12 @@ read and patched:
 
 ## [Unreleased]
 
+## [0.0.3] - 2026-12-11
+
+### Added
+
+- The `doesnt_contain` rule, as in Laravel 12: an array passes when it holds none of the given values, as `'tags': 'doesnt_contain:spam,ads'`.
+
 ## [0.0.2] - 2026-12-09
 
 ### Changed
@@ -21,6 +27,7 @@ read and patched:
 
 The first release. Validation.
 
-[Unreleased]: https://github.com/Laozofficial/venom-validator/compare/v0.0.2...0.x
+[Unreleased]: https://github.com/Laozofficial/venom-validator/compare/v0.0.3...0.x
+[0.0.3]: https://github.com/Laozofficial/venom-validator/compare/v0.0.2...v0.0.3
 [0.0.2]: https://github.com/Laozofficial/venom-validator/compare/v0.0.1...v0.0.2
 [0.0.1]: https://github.com/Laozofficial/venom-validator/releases/tag/v0.0.1

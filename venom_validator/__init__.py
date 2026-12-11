@@ -17,7 +17,7 @@ from venom_validator.validator import (
     Fluent, ParsedRule, ValidatedInput, Validator, dataForget, dataGet, dataSet, matchingKeys, validate,
 )
 
-__version__ = "0.0.1"
+__version__ = "0.0.3"
 
 __all__ = [
     "DatabasePresenceVerifier", "Dimensions", "EnumRule", "Exists", "File", "Fluent", "IMPLICIT", "ImplicitRule", "In",
